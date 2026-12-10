@@ -4,16 +4,23 @@
 
 Key facts:
 - Founded: 2007
-- Platforms: Umbraco, Sitecore, SitecoreAI, Optimizely CMS, .NET
+- Platforms: Umbraco, Sitecore, SitecoreAI, Optimizely CMS, Strapi, Payload CMS, ApostropheCMS, Next.js, .NET
 - Services: CMS development and migration, upgrades and support, custom .NET applications, APIs and integration, legacy modernisation, AI integration, AI search, document automation, AI website QA testing
 - Every change is peer-reviewed before release; we write our own code with few dependencies
 - Email: enquiries@websitesoft.co.uk
 
 ## Main pages
 - [WebsiteSoft | Web and Software Development Company, UK](https://www.websitesoft.co.uk/): UK web and software development company since 2007: website design and development, CMS migration, support, custom software, integration and AI.
-- [Services](https://www.websitesoft.co.uk/services/): Websites, software and apps, content management, SEO and digital marketing, AI and business automation, systems integration, and cloud, security and support. 
-- [About](https://www.websitesoft.co.uk/about/): Since 2007 we have built and looked after websites and business software for organisations that want them done properly: clear plans, honest advice and work t
-- [Contact](https://www.websitesoft.co.uk/contact/): Send an enquiry and an engineer replies.
+- [Web, CMS and Software Development Services](https://www.websitesoft.co.uk/services/): Websites, software and apps, content management, SEO and digital marketing, AI and business automation, systems integration, and cloud, security and support. 
+- [About WebsiteSoft: UK web and software developers since 2007](https://www.websitesoft.co.uk/about/): Since 2007 WebsiteSoft has built and looked after websites and business software for UK organisations: clear plans, honest advice and work that lasts.
+- [Contact WebsiteSoft: talk to an engineer](https://www.websitesoft.co.uk/contact/): Contact WebsiteSoft, a UK web and software development company near Bristol, about a website, CMS, software or integration project. An engineer replies.
+
+## ApostropheCMS Development & Upgrades
+- [ApostropheCMS Development & Upgrades](https://www.websitesoft.co.uk/services/apostrophe/): We build and support websites on ApostropheCMS, and upgrade Apostrophe 2 and 3 sites to Apostrophe 4, the long-term support release.
+  ApostropheCMS development at WebsiteSoft covers new websites, custom widgets and integrations on ApostropheCMS, the open-source Node.js CMS known for editing content directly on the page, and upgrades from Apostrophe 2 or 3 to Apostrophe 4, the long-term support release. Editors keep in-context editing and the site moves back onto a supported version.
+  - Q: Is Apostrophe 2 still supported? A: Not publicly. ApostropheCMS ended full support for 2.x in 2023 and asks 2.x sites to move to 4.x, the long-term support release. Apostrophe 3 is also end of life, so sites on either version should plan the upgrade.
+  - Q: Can we upgrade straight from Apostrophe 2 to Apostrophe 4? A: Yes. The official guidance is to go directly from 2 to 4 rather than through 3. Content can be migrated with tooling, but templates, widgets and custom modules move to the newer module format, so we review the code first.
+  - Q: Can Apostrophe be used headless? A: Yes. Apostrophe 4 has a REST API and can serve content to a separate front end, including Astro through its official integration, while editors keep editing on the page.
 
 ## Optimizely Development
 - [Optimizely Development](https://www.websitesoft.co.uk/services/optimizely/): We build, customise, integrate and upgrade websites on Optimizely CMS (formerly Episerver), including upgrades to CMS 13.
@@ -27,6 +34,13 @@ Key facts:
   - Q: Can we upgrade straight from Episerver CMS 11 to CMS 13? A: The path depends on the solution and its add-ons. CMS 11 is two major releases behind CMS 13, so WebsiteSoft reviews the code and add-ons first, then chooses between a direct migration and staged phases with regression testing at each step.
   - Q: What happens to our add-ons during the upgrade? A: Each add-on is reviewed for a CMS 13-compatible version. Those without one are replaced with supported alternatives or custom code on documented extension points. Search add-ons typically move to Optimizely Graph as part of the upgrade.
 
+## Payload CMS Development
+- [Payload CMS Development](https://www.websitesoft.co.uk/services/payload/): We build websites and applications on Payload, the open-source TypeScript CMS that runs inside a Next.js app, and connect it to the systems the business alrea
+  Payload development at WebsiteSoft covers websites, portals and applications built on Payload, an open-source headless CMS and application framework written in TypeScript. Since version 3, Payload installs directly into a Next.js app, so the CMS, its admin panel and the website share one codebase. We design collections and access control, build the front end and connect business systems.
+  - Q: Who owns Payload? A: Payload was acquired by Figma in June 2025. Figma has said it will keep investing in the open-source project, and Payload remains free to use and self-host.
+  - Q: Is Payload only for websites? A: No. Payload is also an application framework. Collections, access control, hooks and the admin panel make it a good base for customer portals, internal tools and product back ends, not only marketing websites.
+  - Q: Which databases does Payload support? A: Payload works with MongoDB and with PostgreSQL and SQLite through its database adapters. We choose based on the data, the hosting and what the client's team already runs.
+
 ## Sitecore Development & Migration
 - [Sitecore Development & Migration](https://www.websitesoft.co.uk/services/sitecore/): We support and upgrade Sitecore XP and XM, build and integrate features, and move businesses to SitecoreAI when the time is right.
   Sitecore development at WebsiteSoft covers support and upgrades for Sitecore XP and XM, building components, templates, workflows and integrations, and migration to SitecoreAI, the SaaS platform formerly called XM Cloud, when the time is right. Sites stay supported and secure, editors work independently, and organisations get advice on upgrading, moving to SitecoreAI or changing platform.
@@ -38,6 +52,13 @@ Key facts:
   - Q: Do our existing MVC renderings carry over to SitecoreAI? A: No. SitecoreAI uses a headless front end, so MVC renderings are rebuilt as components, typically in Next.js. Custom server-side code also needs a new home in APIs or services, which is why the readiness assessment comes first.
   - Q: How long does a SitecoreAI migration take? A: It depends on the number of templates, the amount of custom code and the state of the content. WebsiteSoft runs the move in phases, so parts of the site can go live on SitecoreAI while others remain on the current platform.
   - Q: Does our content need cleaning up before moving to SitecoreAI? A: Usually, yes. Unused templates, duplicated items and stale content add cost to the migration and clutter the new platform. The review stage identifies what is actually used, and content is tidied as it moves.
+
+## Strapi Development & Upgrades
+- [Strapi Development & Upgrades](https://www.websitesoft.co.uk/services/strapi/): We build headless websites and apps on Strapi, connect them to business systems, and upgrade Strapi 4 projects to Strapi 5.
+  Strapi development at WebsiteSoft covers new headless websites and apps on Strapi, the open-source Node.js CMS, usually with a Next.js or React front end. We design content types and roles around how editors work, connect Strapi to CRM, commerce and business systems, and upgrade Strapi 4 projects to Strapi 5, the supported version.
+  - Q: Is Strapi 4 still supported? A: No. Strapi 5 is the supported version and Strapi 4 has reached end of life, so it no longer receives regular fixes. Strapi provides upgrade tools, but plugins, custom code and the apps that read the API usually need changes, so we review the project first.
+  - Q: Why choose Strapi rather than a traditional CMS? A: Strapi is headless: content is managed in Strapi and delivered by API to a website, app or other channel. It suits JavaScript teams who want one content source for several front ends. If editors mainly need a page builder for one website, we may recommend a different CMS.
+  - Q: Can Strapi be self-hosted? A: Yes. Strapi is open source and runs on your own cloud hosting, or on Strapi Cloud, the vendor's managed hosting. Either way we set it up with backups, monitoring and a safe release process.
 
 ## Umbraco Development & Migration
 - [Umbraco Development & Migration](https://www.websitesoft.co.uk/services/umbraco/): We build, upgrade and support Umbraco sites, and move businesses onto Umbraco from Sitecore, WordPress and other platforms.
@@ -66,6 +87,128 @@ Key facts:
 - [AI & Business Automation](https://www.websitesoft.co.uk/ai/): AI assistants, smart search and automation added to the systems already in place, with people in control and data kept secure.
 - [Systems Integration](https://www.websitesoft.co.uk/integrations/): CRM, finance, stock, online services and older systems connected, so information is entered once and shared everywhere.
 - [AI QA tool](https://www.websitesoft.co.uk/ai-qa/): A site can look perfect and still have broken links, console errors or accessibility issues. We are building an AI QA tool that crawls a site, runs the checks
+
+## More services and pages
+- [AI Advice & Readiness](https://www.websitesoft.co.uk/ai-advice/): Honest advice on where AI will save time and where it will not, proved with a small pilot before any larger investment.
+  WebsiteSoft advises organisations on where AI will genuinely help, proves it with a small pilot, and builds it in securely with people in control.
+  - Q: We have never used AI. Where do we start? A: With a short review of where time is spent today. We then suggest one small pilot that shows real results.
+  - Q: Is our data safe? A: We use secure, enterprise-grade AI services with access controls, and client data is not used to train public models.
+- [AI Assistants & Chatbots](https://www.websitesoft.co.uk/ai-assistants/): AI assistants that answer customer and staff questions from approved company information, around the clock, with people in control.
+  WebsiteSoft builds AI assistants and chatbots that answer customer and staff questions only from approved company content, show their sources and hand complex questions to people.
+  - Q: How do you stop an AI assistant giving wrong answers? A: It answers only from approved content, shows sources, and declines or passes the question to a person when the answer is not there.
+  - Q: Is company data used to train public AI models? A: No. We use enterprise AI services that do not use client data to train public models, with access controlled by role.
+- [AI Search Visibility](https://www.websitesoft.co.uk/ai-search-visibility/): Clear, well-structured content so AI assistants and AI search results describe the business accurately.
+  AI search visibility at WebsiteSoft structures website content with clear answers, question-led FAQs and structured data, so AI assistants can understand the business and quote it accurately, alongside traditional SEO.
+  - Q: Does this replace normal SEO? A: No. It builds on it. The same clear, well-structured content helps both search engines and AI assistants.
+  - Q: Can you guarantee mentions in AI answers? A: No one can guarantee that. Clear, accurate, well-structured content makes it much more likely the business is understood and quoted correctly.
+- [Custom Business Software](https://www.websitesoft.co.uk/business-applications/): Software built around how the business works, replacing spreadsheets, email chains and manual steps.
+  WebsiteSoft builds business applications around how each organisation works: replacing spreadsheets, moving approvals online, bringing figures into one dashboard and automating bookings and schedules, delivered in short, usable releases.
+  - Q: Why not buy an off-the-shelf product? A: If a product fits, we say so. Custom applications make sense when the process is what sets a business apart, or when products force costly workarounds.
+  - Q: Which technologies do you use? A: Mainly .NET with ASP.NET Core, Node.js, and React or Next.js for the interface, hosted on Azure or AWS.
+- [Business Process Automation](https://www.websitesoft.co.uk/business-automation/): Repetitive admin automated, from reading invoices and forms to routing approvals and entering data, with people checking what matters.
+  WebsiteSoft automates repetitive business processes, reading paperwork, routing approvals, entering data and compiling reports automatically, with people reviewing anything unclear.
+  - Q: Will automation replace our staff? A: No. It removes repetitive admin so people can focus on work that needs judgement, and people still review anything unclear.
+  - Q: Can it work with the systems we already use? A: Usually, yes. We connect to existing systems wherever they allow it.
+- [Business Websites](https://www.websitesoft.co.uk/business-websites/): Professional websites that explain what the business does, build trust with visitors and turn them into enquiries.
+  WebsiteSoft designs and builds business websites that explain what a company does, build trust and turn visitors into enquiries. Every site is fast, works on any device and is easy for the team to update after launch.
+  - Q: How long does a new business website take? A: It depends on the number of pages and features. After a free consultation we share a plan with stages and dates, so progress is visible throughout.
+  - Q: Can we update the website ourselves? A: Yes. Pages are built from ready-made blocks the team can edit, and we provide training at launch.
+- [Cloud Hosting](https://www.websitesoft.co.uk/cloud-hosting/): Websites and software moved to secure, managed cloud hosting, set up to cope with busy periods and recover quickly if something goes wrong.
+  WebsiteSoft moves websites and business software to managed cloud hosting and looks after it: planned moves in stages, hosting that copes with busy periods, and backups with tested restores.
+  - Q: Which cloud providers do you work with? A: Mainly Azure and AWS. The choice depends on what is already in place and what the project needs.
+  - Q: Will the website go offline during the move? A: The move is planned to keep any interruption as short as possible, and the timing is agreed in advance.
+- [Security & Data Protection](https://www.websitesoft.co.uk/cloud-security/): Security checks and sensible safeguards for websites and business software, so customer data stays protected and problems are caught early.
+  WebsiteSoft helps protect websites, business software and customer data through security reviews, safe sign-in and access, careful handling of personal data and early warning when something looks wrong.
+  - Q: Can you review a system another team built? A: Yes. We review the system as it stands, explain the risks in plain language and suggest what to fix first.
+  - Q: Will this make us fully secure? A: No one can promise complete security. The aim is to reduce the risks that matter most and to catch problems early.
+- [Cloud, Security & Support](https://www.websitesoft.co.uk/cloud-support/): Cloud hosting that copes with busy periods, sensible protection for customer data, and ongoing support from the team that knows the work.
+- [CMS Websites](https://www.websitesoft.co.uk/cms-websites/): Websites the team can update with confidence: edit pages, add content and publish safely, without waiting for a developer.
+  A content-managed website lets non-technical teams create and update pages safely. WebsiteSoft recommends the CMS that fits the organisation, then builds and supports sites on Sitecore, Umbraco and Optimizely with reusable page blocks, roles and approvals.
+  - Q: Which CMS should we choose? A: It depends on budget, the number of sites and languages, integrations and in-house skills. We compare the options honestly before recommending one.
+  - Q: Can you work with the CMS we already have? A: Yes. Most of our CMS work improves, upgrades or extends an existing site rather than replacing it.
+- [Customer & Staff Portals](https://www.websitesoft.co.uk/company-portals/): Secure online areas where customers, members, suppliers or staff sign in to find information, manage accounts and get things done.
+  Company portal development at WebsiteSoft covers secure customer, supplier and staff portals with sign-in, roles, document sharing and request tracking, connected to CRM, ERP and finance systems. Portals are prototyped with real users first and delivered in short releases.
+  - Q: What is the difference between a portal and a website? A: A website is public. A portal sits behind a secure sign-in and shows each person the information, documents and actions that apply to them.
+  - Q: Can a portal use existing company accounts for sign-in? A: Usually, yes. Where possible portals use existing sign-in, such as Microsoft accounts, so people do not need another password.
+- [Website Content](https://www.websitesoft.co.uk/content-marketing/): Website content planned and structured around customer questions, written together with in-house experts and kept easy to update.
+  WebsiteSoft plans and structures website content around customer questions, drafts pages with in-house experts and keeps everything easy to update, so the website explains the business clearly.
+  - Q: Who writes the content? A: We plan and draft it, and in-house experts check it for accuracy before anything is published.
+  - Q: How often should we publish? A: Consistency matters more than volume. We agree a realistic schedule based on goals and resources.
+- [Conversion & Analytics](https://www.websitesoft.co.uk/conversion-analytics/): Analytics set up properly and website journeys improved, so it is clear where enquiries come from and fewer visitors drop out.
+  Conversion and performance work at WebsiteSoft maps and simplifies user journeys, speeds up pages and improves forms, calls to action and booking options, with Google Analytics 4 and conversion tracking set up with cookie consent so results are measured.
+  - Q: Is Google Analytics 4 usually set up correctly? A: Often not fully. Common gaps are missing conversion events and consent settings. We audit the setup before changing anything.
+  - Q: Do you run A/B tests? A: Where traffic allows, yes. On lower-traffic sites we focus on clear improvements backed by analytics and user feedback.
+- [CRM Integration](https://www.websitesoft.co.uk/crm-integrations/): Website, CRM and email marketing connected, so every lead is captured, followed up and traced to where it came from.
+  CRM and marketing integration at WebsiteSoft connects website forms, CRM, email marketing and analytics, so each lead arrives in the CRM with its campaign source, consent is respected, and marketing and sales work from the same data.
+  - Q: Which CRM systems can you connect? A: Most CRMs with an API, including Salesforce and Microsoft Dynamics. We review the current setup before recommending how to connect it.
+  - Q: How is consent handled? A: Consent choices are captured with each form and passed to the CRM and email tools, so contacts are only messaged in the ways they agreed to.
+- [Personalisation & Multi-site](https://www.websitesoft.co.uk/digital-experience/): Websites that show each visitor the most relevant content, and content managed once for several sites and apps.
+  Advanced digital experience work at WebsiteSoft covers personalisation, multisite and multilingual management, editorial workflows and headless content delivery on Sitecore, Umbraco and Optimizely, so content is relevant, reusable and managed efficiently.
+  - Q: Do we need an enterprise CMS for personalisation? A: Not always. Sitecore and Optimizely include personalisation features, and simpler rules can be built on Umbraco. We recommend what fits the goals and budget.
+  - Q: What does headless mean? A: The CMS stores the content and delivers it through APIs, while a separate front end displays it. The same content can then feed websites, apps and other channels.
+- [SEO & Digital Marketing](https://www.websitesoft.co.uk/digital-marketing/): Search engine optimisation, visibility in AI search and analytics, delivered from the website side by the team that builds it.
+- [Product Development (MVP)](https://www.websitesoft.co.uk/digital-products/): From first idea to launched product: prototypes, first versions and subscription products, built to grow.
+  WebsiteSoft turns ideas into digital products: clickable prototypes to test the idea, a working first version with the core features, and subscription products with sign-up and payments, improved in regular releases after launch.
+  - Q: What is the difference between a prototype and a first version? A: A prototype shows how the product will look and work, without real data. A first version (MVP) is a working product with the core features, used by real customers.
+  - Q: Can the first version grow into the full product? A: Yes. It is built properly from the start, so later releases add to it rather than replace it.
+- [E-commerce Websites](https://www.websitesoft.co.uk/ecommerce/): Online stores that make buying easy, take secure payments and pass orders straight into the business.
+  E-commerce development at WebsiteSoft builds online stores and product catalogues connected to stock, payments, delivery and accounting systems, so orders flow straight into the business and product information stays accurate.
+  - Q: Which e-commerce platform do you use? A: It depends on the catalogue, integrations and budget. We recommend an established platform or a custom build only after reviewing the requirements.
+  - Q: Can the store connect to our ERP or stock system? A: Yes, where the system has an API. Orders, stock and prices then stay in sync automatically.
+- [Who we help](https://www.websitesoft.co.uk/for/): The teams WebsiteSoft works with, and where each one usually starts.
+- [Agencies](https://www.websitesoft.co.uk/for-agencies/): Senior Umbraco, Sitecore, Optimizely and .NET engineers who work in the agency stack and to its standards, with every change peer reviewed.
+- [Business Owners](https://www.websitesoft.co.uk/for/business/): How WebsiteSoft helps business owners: a website that wins work, less admin, and technology that pays its way.
+- [Founders & Start-ups](https://www.websitesoft.co.uk/for/founder/): How WebsiteSoft helps founders and start-ups: from an idea to a first version people can use, without wasting budget.
+- [Marketing](https://www.websitesoft.co.uk/for/marketing/): How WebsiteSoft helps marketing teams: a website the team can update, that gets found and brings in customers.
+- [Operations & Projects](https://www.websitesoft.co.uk/for/project-product/): How WebsiteSoft helps operations and project teams: work in one place, systems that share data, and progress everyone can see.
+- [Sales & Customer Service](https://www.websitesoft.co.uk/for/sales/): How WebsiteSoft helps sales and customer service teams: every lead followed up, quotes out faster, and customers answered without the wait.
+- [IT & Development](https://www.websitesoft.co.uk/for/technical/): How WebsiteSoft helps IT and development teams: modernise, connect and secure the systems already in place, without disruption.
+- [Hire dedicated developers](https://www.websitesoft.co.uk/hire-developers/): Hire dedicated developers from WebsiteSoft: experienced Umbraco, Sitecore, Optimizely, .NET, Node.js and React engineers who join client teams and processes.
+- [How we work: less risk, no surprises](https://www.websitesoft.co.uk/how-we-work/): How WebsiteSoft keeps website and software projects on track: agreed priorities, small releases, every change reviewed, work that is easy to hand over.
+- [Campaign & Landing Pages](https://www.websitesoft.co.uk/marketing-websites/): Campaign sites and landing pages that launch quickly, match the brand and turn visitors into enquiries.
+  WebsiteSoft builds marketing websites, campaign sites and landing pages that launch quickly, match the brand and turn visitors into enquiries, with tracking that shows which campaigns work.
+  - Q: Can the marketing team create new landing pages? A: Yes. We set up ready-made page blocks so the team can build and publish new pages without a developer.
+  - Q: Do you connect forms to our CRM? A: Yes. Enquiries go straight into the CRM with the campaign they came from.
+- [Mobile Apps](https://www.websitesoft.co.uk/mobile-applications/): Apps for iPhone and Android that customers keep using and staff rely on, connected to the systems the business already uses.
+  Mobile app development at WebsiteSoft builds iOS and Android apps for customers and staff, native or cross-platform, connected securely to websites, CRM and business systems, and released and updated through the app stores.
+  - Q: When is native better than cross-platform? A: When an app relies heavily on device features or needs the smoothest possible performance. For many business apps cross-platform is quicker and costs less, and we say which fits.
+  - Q: Who publishes the app to the stores? A: We handle release builds, store listings and submission, and keep the app updated as iOS and Android change.
+- [Website & CMS Migration](https://www.websitesoft.co.uk/moving-websites/): A move to a better platform, or an upgrade to a supported version, with every page, image and link carried over and search rankings protected.
+  WebsiteSoft moves websites to better platforms with pages, images and links carried over by script and every changed address redirected, so visitors and search rankings are protected. Technical paths include Sitecore to Umbraco, Sitecore to SitecoreAI and WordPress to Umbraco.
+  - Q: Will we lose our Google rankings? A: Rankings normally hold when every changed address is redirected and tested, which is part of every migration we run.
+  - Q: Which platforms can you move from? A: Common moves include WordPress, Drupal, Kentico, Sitecore and bespoke systems, usually to Umbraco or SitecoreAI.
+- [Search Engine Optimisation (SEO)](https://www.websitesoft.co.uk/search-engine-optimisation/): Technical and on-page SEO carried out by the engineers who build websites, so search engines can find, understand and rank the pages that matter.
+  SEO at WebsiteSoft is led by engineers: technical fixes in the code, on-page improvements and regular reporting, so search engines can find and understand the pages that matter. Results build over time, and no one can guarantee a specific ranking.
+  - Q: What is the difference between technical SEO and content SEO? A: Technical SEO makes sure search engines can access and understand the site. Content SEO makes sure the pages answer what people search for. Both are needed.
+  - Q: Can you fix issues on a site you did not build? A: Yes. We audit the site first, then fix issues in the code or the CMS, whichever platform it runs on.
+- [AI-Powered Site Search](https://www.websitesoft.co.uk/smart-search/): Website search that understands what visitors mean, not just the words they type, and points them to the right answer.
+  WebsiteSoft adds smart search to existing websites, so visitors find answers by meaning rather than exact words, with short answers drawn from approved content and analytics showing what people look for.
+  - Q: Does smart search replace our website? A: No. It is added to the existing website and kept up to date from its content.
+  - Q: Can it search documents as well as pages? A: Yes. Documents and knowledge bases can be included alongside web pages.
+- [Software & App Development](https://www.websitesoft.co.uk/software-development/): Business applications, customer and staff portals, mobile apps and new digital products: secure software that people sign in to and rely on every day.
+- [Legacy Software Modernisation](https://www.websitesoft.co.uk/software-modernisation/): Ageing software improved, upgraded or moved to the cloud in stages, without stopping the business.
+  Custom software development at WebsiteSoft covers bespoke solutions built around how a business works, modernisation of legacy applications in stages, and enhancements to existing software, with full source code and documentation handed over.
+  - Q: Who owns the code? A: The client does. We hand over the source code, documentation and access, so there is no lock-in.
+  - Q: Can you improve software another company built? A: Yes. We review the code first, then plan enhancements or modernisation in stages.
+- [System & API Integration](https://www.websitesoft.co.uk/system-integrations/): Accounting, stock, order, payment and older systems connected, so information is entered once and shared everywhere.
+  Integration work at WebsiteSoft connects third-party services, synchronises data between systems and links legacy systems safely, with each integration designed around data ownership, security and failure handling, and monitored after go-live.
+  - Q: Can you integrate systems with poor documentation? A: Yes. We study how the system behaves, test carefully and document the integration as we build it.
+  - Q: What happens when a connected system is down? A: Integrations queue or retry rather than lose data, and failures are logged and alerted so they can be fixed quickly.
+- [Technologies we use](https://www.websitesoft.co.uk/technologies/): The technologies WebsiteSoft builds with: React, Next.js, Node.js, Express, .NET, Umbraco, Sitecore, Optimizely, Azure, AWS and applied AI.
+- [Website Design](https://www.websitesoft.co.uk/website-design/): Website design built around visitors: a clear page structure, a modern look that fits the brand, and layouts that work on every screen.
+  WebsiteSoft designs websites around what visitors need: a clear page structure, a modern look that fits the brand and layouts that work on every screen. Designs are agreed before development starts and built as reusable page blocks.
+  - Q: Can the design follow our existing brand guidelines? A: Yes. Designs follow the existing logo, colours and fonts. Where guidelines are missing or out of date, a simple set is suggested as part of the project.
+  - Q: Do we see the design before it is built? A: Yes. Page plans and key page designs are shared for feedback and agreed before development starts.
+- [Website Redesign](https://www.websitesoft.co.uk/website-modernisation/): Existing websites made faster, more modern, easier to use and easier to find, without starting again from scratch.
+  Website modernisation at WebsiteSoft improves existing websites in stages: speed and Core Web Vitals, WCAG accessibility, technical SEO and design updates, with a CMS migration only when the platform itself is the problem.
+  - Q: Do we need a new website? A: Often not. If the platform is sound, targeted improvements deliver most of the benefit for less cost. We say honestly which makes sense.
+  - Q: How do you measure the improvement? A: Speed, accessibility and search data are measured before and after each stage, so results are visible.
+- [Support & Maintenance](https://www.websitesoft.co.uk/website-support/): Ongoing care that keeps websites and software secure, fast and up to date, from a team that knows them.
+  WebsiteSoft supports and maintains websites with regular security updates, monitoring, quick fixes and planned upgrades, delivered by engineers who know the platform, including sites another company built.
+  - Q: Can you support a website another company built? A: Yes. We start with a health check, then agree the level of support.
+  - Q: Is my platform version still supported? A: Some versions stop receiving security fixes soon. Umbraco 13, for example, reaches end of support on 14 December 2026. We check the version as part of a free review.
+- [Websites & Digital Experience](https://www.websitesoft.co.uk/websites/): Website design, company websites, online stores, campaign pages and tailored experiences, plus improvements to the website already in place, from one experien
+- [Website, CMS and Software Projects](https://www.websitesoft.co.uk/work/): The kinds of projects WebsiteSoft delivers: migrations, portals, CMS websites, business applications, AI search and integrations.
 
 ## Optional
 - [Privacy Statement](https://www.websitesoft.co.uk/privacy/): WebsiteSoft ("WebsiteSoft", "we", "us" or "our") respects your privacy. This statement explains what personal information we collect through this website, how
