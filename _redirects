@@ -1,0 +1,47 @@
+# Addresses that used to exist on www.websitesoft.co.uk and where they go now.
+# Format: old-address new-address 301 (Cloudflare Pages reads this file as is: staging and preprod answer with a real 301).
+# The live host (GitHub Pages) has no server redirects, so web/tools/build.py also writes a small redirect page at
+# each old address. Add a line here whenever a page is removed or renamed; never delete a line.
+
+# pages retired or renamed in the December 2026 content update
+/solutions/ /services/ 301
+/services/ai/ /ai/ 301
+/services/ai/ai-integration/ /ai-assistants/ 301
+/services/ai/ai-search/ /smart-search/ 301
+/services/ai/document-automation/ /business-automation/ 301
+/services/ai/ai-qa-testing/ /ai-qa/ 301
+/services/custom-software/ /software-development/ 301
+/services/custom-software/api-integrations/ /system-integrations/ 301
+/services/custom-software/dotnet-applications/ /business-applications/ 301
+/services/custom-software/legacy-modernisation/ /software-modernisation/ 301
+/services/optimizely/optimizely-development/ /services/optimizely/ 301
+/services/optimizely/optimizely-integrations/ /services/optimizely/ 301
+/services/sitecore/sitecore-development/ /services/sitecore/ 301
+/services/sitecore/sitecore-upgrades/ /services/sitecore/ 301
+/services/umbraco/cms-to-umbraco-migration/ /services/umbraco/ 301
+/services/umbraco/sitecore-to-umbraco-migration/ /services/umbraco/ 301
+
+# short enquiry pages: replaced by the enquiry form on the Contact page
+/enquire/ai/ /contact/ 301
+/enquire/ai/ai-integration/ /contact/ 301
+/enquire/ai/ai-qa-testing/ /contact/ 301
+/enquire/ai/ai-search/ /contact/ 301
+/enquire/ai/document-automation/ /contact/ 301
+/enquire/custom-software/ /contact/ 301
+/enquire/custom-software/api-integrations/ /contact/ 301
+/enquire/custom-software/dotnet-applications/ /contact/ 301
+/enquire/custom-software/legacy-modernisation/ /contact/ 301
+/enquire/optimizely/ /contact/ 301
+/enquire/optimizely/optimizely-development/ /contact/ 301
+/enquire/optimizely/optimizely-integrations/ /contact/ 301
+/enquire/optimizely/optimizely-migration/ /contact/ 301
+/enquire/sitecore/ /contact/ 301
+/enquire/sitecore/sitecore-development/ /contact/ 301
+/enquire/sitecore/sitecore-upgrades/ /contact/ 301
+/enquire/sitecore/sitecoreai-migration/ /contact/ 301
+/enquire/umbraco/ /contact/ 301
+/enquire/umbraco/cms-to-umbraco-migration/ /contact/ 301
+/enquire/umbraco/sitecore-to-umbraco-migration/ /contact/ 301
+/enquire/umbraco/umbraco-development/ /contact/ 301
+/enquire/umbraco/umbraco-support/ /contact/ 301
+/enquire/umbraco/umbraco-upgrades/ /contact/ 301

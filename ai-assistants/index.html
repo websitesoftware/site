@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://formsubmit.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="ws-routing" content="path">
+<meta name="ws-build-date" content="2026-12-10">
+<title>AI Assistants &amp; Chatbots | WebsiteSoft</title>
+<meta name="description" content="AI assistants that answer customer and staff questions from approved company information, around the clock, with people in control.">
+<meta name="keywords" content="WebsiteSoft, custom website software, Sitecore, legacy Sitecore, SitecoreAI, Umbraco, .NET, C#, CMS migration, API integration, AI integration, AI QA">
+<meta name="author" content="WebsiteSoft">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#050c26">
+<meta name="ws-calendly" content="">
+<meta name="ws-booking" content="off"><!-- on = Contact offers the meeting picker; off = enquiry form only (issue 30) -->
+<meta name="ws-api-base" content=""><!-- backend origin; empty = same origin (/api). Set http://localhost:8787 for wrangler dev -->
+<meta name="ws-turnstile-sitekey" content="0x4AAAAAAFfdYKMPG6fGTe88"><!-- Cloudflare Turnstile site key (docs/runbooks/CLOUDFLARE.md step 5); empty = no bot check -->
+<meta name="ws-cf-analytics-token" content=""><!-- Cloudflare Web Analytics token (runbook step 7); empty = no analytics -->
+<!-- Tracking, one line per environment. content="on" or "off" is the switch. data-gtm is that environment's own Google Tag Manager container (GTM-XXXX); data-ga4 is a GA4 measurement ID (G-XXXX) loaded by our own code, left empty while GA4 comes from a tag in the container (both at once count every page twice). Tracking runs only when the switch is on AND a container or ID is set; otherwise nothing loads and no cookie banner shows. Tags load only after "Accept" on the cookie banner. Details: docs/analytics/IMPLEMENTATION.md -->
+<meta name="ws-tags-live" content="on" data-gtm="GTM-W9JFGXFT" data-ga4=""><!-- websitesoft.co.uk and www -->
+<meta name="ws-tags-preprod" content="on" data-gtm="GTM-NLSGZF8K" data-ga4=""><!-- preprod.websitesoft.co.uk: its own container, reports to the dev GA4 property -->
+<meta name="ws-tags-staging" content="on" data-gtm="GTM-N2BDJBKM" data-ga4=""><!-- staging.websitesoft.co.uk: its own container, reports to the dev GA4 property -->
+<meta name="ws-tags-local" content="on" data-gtm="GTM-T7TFL53S" data-ga4=""><!-- this PC (localhost) and any other address: its own container, reports to the dev GA4 property -->
+<link rel="canonical" href="https://www.websitesoft.co.uk/ai-assistants/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WebsiteSoft">
+<meta property="og:title" content="AI Assistants &amp; Chatbots | WebsiteSoft">
+<meta property="og:description" content="AI assistants that answer customer and staff questions from approved company information, around the clock, with people in control.">
+<meta property="og:url" content="https://www.websitesoft.co.uk/ai-assistants/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Assistants &amp; Chatbots | WebsiteSoft">
+<meta name="twitter:description" content="AI assistants that answer customer and staff questions from approved company information, around the clock, with people in control.">
+<meta property="og:image" content="https://www.websitesoft.co.uk/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WebsiteSoft">
+<meta name="twitter:image" content="https://www.websitesoft.co.uk/assets/img/og-image.png">
+<script type="application/ld+json" id="ldorg">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.websitesoft.co.uk/#org", "name": "WebsiteSoft", "legalName": "Website Software Ltd.", "vatID": "GB 379 2422 73", "address": {"@type": "PostalAddress", "streetAddress": "20 Winchcombe Road", "addressLocality": "Frampton Cotterell, Bristol", "addressRegion": "South Gloucestershire", "postalCode": "BS36 2AG", "addressCountry": "GB"}, "url": "https://www.websitesoft.co.uk/", "logo": "https://www.websitesoft.co.uk/assets/img/favicon.svg", "foundingDate": "2007", "email": "enquiries@websitesoft.co.uk", "description": "WebsiteSoft is a web and software development company, working since 2007. We build, upgrade and migrate Umbraco, Sitecore (including SitecoreAI) and Optimizely websites, develop custom .NET software and integrations, and add practical AI to existing systems.", "areaServed": ["GB", "Worldwide"], "knowsAbout": ["Umbraco", "Sitecore", "SitecoreAI", "Optimizely CMS", ".NET", "C#", "CMS migration", "API integration", "Legacy system modernisation", "AI integration", "AI-powered search", "Document automation", "Website QA testing"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "enquiries@websitesoft.co.uk", "availableLanguage": "en"}, "sameAs": ["https://www.linkedin.com/company/websitesoft"]}, {"@type": "WebSite", "@id": "https://www.websitesoft.co.uk/#site", "url": "https://www.websitesoft.co.uk/", "name": "WebsiteSoft", "publisher": {"@id": "https://www.websitesoft.co.uk/#org"}, "inLanguage": "en-GB"}]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Sora:wght@300;400;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=73fcf16ae3">
+<script type="application/ld+json" id="ldpage">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.websitesoft.co.uk/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.websitesoft.co.uk/services/"},{"@type":"ListItem","position":3,"name":"AI & Business Automation","item":"https://www.websitesoft.co.uk/ai/"},{"@type":"ListItem","position":4,"name":"AI Assistants & Chatbots","item":"https://www.websitesoft.co.uk/ai-assistants/"}]},{"@type":"WebPage","url":"https://www.websitesoft.co.uk/ai-assistants/","name":"AI Assistants & Chatbots | WebsiteSoft","description":"AI assistants that answer customer and staff questions from approved company information, around the clock, with people in control.","isPartOf":{"@id":"https://www.websitesoft.co.uk/#site"},"about":{"@id":"https://www.websitesoft.co.uk/#org"},"inLanguage":"en-GB","dateModified":"2026-12-10","speakable":{"@type":"SpeakableSpecification","cssSelector":[".ans"]}}]}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#home" id="skip">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="in">
+    <svg viewBox="0 0 100 100"><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><polyline class="v" pathLength="1" points="42 41 62 80 87 24" stroke="url(#lb)"/><polyline class="v f" pathLength="1" points="13 24 34 80 53 36" stroke="url(#lf)"/></g><g class="hl" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"><polyline points="20 34 29 58"/><polyline points="49 45 42 64"/></g></svg>
+    <span class="wm">Website<span class="s">Soft</span></span>
+    <span class="pct" id="pct">00</span>
+  </div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="edge t" aria-hidden="true"></div><div class="edge b" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" id="brand" href="#/" aria-label="WebsiteSoft home">
+      <span class="bk l" aria-hidden="true">&lt;</span><span class="mk"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><polyline class="vb" points="42 41 62 80 87 24" stroke="url(#lb)"/><polyline class="vf" points="13 24 34 80 53 36" stroke="url(#lf)"/></g><g stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"><polyline class="vf" points="20 34 29 58"/><polyline class="vb" points="49 45 42 64"/></g></svg></span><span class="bk r" aria-hidden="true">/&gt;</span>
+      <span class="letters"><span class="wm" id="wmLetters"></span></span>
+    </a>
+    <nav class="main" aria-label="Main" id="nav"><a href="#/services">Services</a><a href="#/services/umbraco">Umbraco</a><a href="#/services/sitecore">Sitecore</a><a href="#/software-development">Custom Software</a><a href="#/ai">AI</a><a href="#/solutions">Solutions</a><a href="#/about">About</a></nav>
+    <div class="hd-r"><a class="cta" href="#/contact" data-book=""><span class="t">Get a free consultation</span><b>↗</b></a><button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button></div>
+  </div>
+</header>
+<div class="mscrim" id="mscrim" hidden></div>
+<aside class="mnav" id="mnav" aria-label="Menu" aria-hidden="true"></aside>
+
+<main id="home" tabindex="-1" hidden>
+  <section class="chapter hero" id="ch0" data-entry="home:hero" data-model="w" data-shift="0" data-y="1.45" data-scale=".4" data-name="WebsiteSoft">
+    <div class="hero-film" aria-hidden="true"><img data-img="meeting-table" alt=""><img data-img="pair-coding" alt=""><img data-img="sunlit-meeting" alt=""><img data-img="team-whiteboard" alt=""></div>
+    <div class="wrap hero-in">
+      <div class="pills"><span>Websites</span><span>Apps</span><span>Automation</span><span>Since 2007</span></div>
+      <h1>Built to last, <span class="grad">not just to launch.</span></h1>
+      <p class="lede">Web and software development since 2007. Websites that are easy to find, applications shaped around how your business operates, and connected systems that remove manual re-entry. Delivered and supported by the engineers who build them.</p>
+      <div class="row"><a class="btn pri" href="#/contact" data-book="">Get a free consultation →</a></div>
+      <div class="trustm" aria-label="Since 2007, UK company, Bristol, Every change peer reviewed, Free proof of concept, Sprint-based or fixed price, Minimal dependencies, Built to hand over, Support after launch"><div><span>Since 2007</span><span>UK company, Bristol</span><span>Every change peer reviewed</span><span>Free proof of concept</span><span>Sprint-based or fixed price</span><span>Minimal dependencies</span><span>Built to hand over</span><span>Support after launch</span><span>Since 2007</span><span>UK company, Bristol</span><span>Every change peer reviewed</span><span>Free proof of concept</span><span>Sprint-based or fixed price</span><span>Minimal dependencies</span><span>Built to hand over</span><span>Support after launch</span></div></div>
+    </div>
+  </section>
+
+
+
+  <section class="chapter svc-ch" id="services" data-entry="home:services" data-model="orbit" data-shift=".27" data-y=".3" data-scale=".52" data-name="Services">
+    
+    <div class="wrap"><div class="svc-col">
+      <span class="kicker"><i></i>Our services</span>
+      <h2 class="h">What we deliver, <span class="grad">end to end.</span></h2>
+      <p class="lede">Seven service areas from one accountable team. Choose a service to see what we deliver.</p>
+      <div class="pillars" id="pillars"></div>
+      <p class="hnote">Running an older platform version? Some popular content management systems stop receiving security updates in December 2026. <a href="#/website-support">See which versions are affected →</a></p></div></div>
+</section>
+
+  <section class="chapter outcomes lband" id="outcomes" data-model="none" data-shift="0" data-name="Who we help">
+    <div class="wrap">
+      <span class="kicker"><i></i>Who we help</span>
+      <h2 class="h">Every team comes with <span class="grad">a different goal.</span></h2>
+      <p class="lede">Choose the closest role to see where we usually help first.</p>
+      <div class="wh" id="gch"></div>
+    </div>
+  </section>
+
+
+
+  <section class="chapter hwhy-ch lband" id="why" data-model="none" data-shift="0" data-name="Why WebsiteSoft">
+    <div class="wrap">
+      <span class="kicker"><i></i>Why WebsiteSoft</span>
+      <h2 class="h">Built properly. <span class="grad">Looked after for years.</span></h2>
+      <p class="lede">Since 2007, WebsiteSoft has built websites, business software and online marketing for organisations that want them done properly. Our engineers work directly with each client team, explain things in plain language and look after what they build for years.</p>
+      <div class="hwhy">
+        <div><span class="hw-i" style="--c:#14b8a6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Reviewed before release</h3><p>A second engineer checks every change before it goes live.</p></div>
+        <div><span class="hw-i" style="--c:#3b82f6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><h3>Talk to the developers</h3><p>The developers building each project answer questions themselves, in plain language.</p></div>
+        <div><span class="hw-i" style="--c:#8b5cf6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg></span><h3>Clear, predictable pricing</h3><p>Sprint-based, or a fixed price after a free proof of concept, with progress shared at every stage.</p></div>
+        <div><span class="hw-i" style="--c:#f59e0b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><h3>Full ownership handed over</h3><p>We hand over full source code and documentation, with no vendor lock-in, and support for as long as it is needed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter steps4" id="steps" data-model="none" data-shift="0" data-name="How we work">
+    <div class="wrap">
+      <span class="kicker"><i></i>How we work</span>
+      <h2 class="h">Discover. Plan. Build. <span class="grad">Support.</span></h2>
+      <p class="lede">We run every project through the same four steps and share where it stands and what comes next at each one.</p>
+      <ol class="hsteps">
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><h3>Discover</h3><p>We learn the goals, the users and the systems already in place.</p></li>
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Plan</h3><p>An honest review of what to keep, improve or replace, then a clear plan and quote.</p></li>
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><h3>Build</h3><p>We ship in short releases, with every change peer reviewed.</p></li>
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg></span><h3>Support</h3><p>A calm go-live, then updates, monitoring and improvements from the same team.</p></li>
+      </ol>
+                  <div class="row" style="margin-top:22px"><a class="tlink" href="#/how-we-work">More about how we work →</a></div>
+    </div>
+  </section>
+
+
+  <section class="chapter faq" id="faq" data-model="none" data-shift="0" data-name="FAQ">
+    <div class="wrap faq-solo">
+      <h2 class="h faq-h">Good questions, <span class="grad">straight answers.</span></h2>
+      <div>
+        <details open><summary>What does WebsiteSoft do?</summary><p>WebsiteSoft is a UK web and software company, working since 2007. We build and look after websites that teams can easily update, create software that fits how each business works, connect systems so data is entered once, and add practical AI. For technical teams, we specialise in Umbraco, Sitecore and Optimizely, and custom .NET development.</p></details>
+        <details><summary>Can you work with the website or system we already have?</summary><p>Yes. Most of our work starts with an existing website or system: we upgrade it, tidy it up, connect it to other tools or add AI, rather than replacing it. That includes Sitecore, SitecoreAI, Umbraco, Optimizely and custom .NET software.</p></details>
+        <details><summary>How much will our project cost?</summary><p>Every project is different, so we quote once we understand the requirements. After a free consultation about the current setup and goals, we provide a clear estimate and the options available.</p></details>
+        <details><summary>How do we get started?</summary><p>Email enquiries@websitesoft.co.uk or message us on WhatsApp with the current setup and what needs to improve. We arrange a call, review the setup and suggest a practical way forward.</p></details>
+        <small>Answers are generated from this website's own content. Check anything important with us.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter contact" id="ch7" data-model="w2" data-shift="0" data-name="Contact">
+    <div class="wrap"><div class="col glow">
+      <span class="kicker"><i></i>Let's talk</span>
+      <h2 class="h" style="font-size:clamp(40px,5.4vw,78px);max-width:15ch">Every project we deliver starts <span class="grad">with one conversation.</span></h2>
+      <p class="lede">Share the current setup and the goal. We reply, review the setup and send a clear proposal and quote.</p>
+      <div class="row"><a class="btn pri" href="#/contact">Get a free consultation →</a><span class="mail"><span id="email">enquiries@websitesoft.co.uk</span><button type="button" id="copy">Copy</button></span><a class="btn sec" href="https://wa.me/447552247128?text=I%27d%20like%20a%20free%20consultation%2C%20what%20are%20my%20options%3F" target="_blank" rel="noopener">WhatsApp us ↗</a></div>
+    </div></div>
+  </section>
+</main>
+<main id="pages" tabindex="-1"><div class="pg xs xs-tabs" style="--acc:#d946ef"><div class="wrap"><div class="pg-hero"><div><nav class="crumb" aria-label="Breadcrumb"><a href="/" data-h="#/">Home</a><span>/</span><a href="/services/" title="Services" data-h="#/services">Services</a><span>/</span><a href="/ai/" title="AI &amp; Business Automation" data-h="#/ai">AI &amp; Business Automation</a><span>/</span><span aria-current="page" title="AI Assistants &amp; Chatbots">AI Assistants &amp; Chatbots</span></nav><h1 style="margin-top:26px" tabindex="-1">AI Assistants &amp; Chatbots</h1><p class="lede">AI assistants that answer customer and staff questions from approved company information, around the clock, with people in control.</p><div class="acts"><button type="button" class="btn pri" data-book="AI Assistants &amp; Chatbots">Talk to an engineer →</button></div></div><div class="hero-v"><div class="vis vis-chat" aria-hidden="true"><div class="v-chat"><div class="v-msg u" style="--d:0.2s">Do you deliver to Scotland?</div><div class="v-msg b" style="--d:1s">Yes. Standard delivery takes 2 to 3 working days.<span>Source: Delivery policy</span></div><div class="v-msg u" style="--d:1.8s">Can I change my order?</div><div class="v-typing" style="--d:2.6000000000000005s"><i></i><i></i><i></i></div></div></div></div></div><div class="pticker" aria-hidden="true"><div><span>Websites &amp; Digital Experience</span><span>Software &amp; App Development</span><span>Content Management (CMS)</span><span>SEO &amp; Digital Marketing</span><span>AI &amp; Business Automation</span><span>Systems Integration</span><span>Cloud, Security &amp; Support</span><span>Since 2007</span><span>Every change peer reviewed</span><span>Websites &amp; Digital Experience</span><span>Software &amp; App Development</span><span>Content Management (CMS)</span><span>SEO &amp; Digital Marketing</span><span>AI &amp; Business Automation</span><span>Systems Integration</span><span>Cloud, Security &amp; Support</span><span>Since 2007</span><span>Every change peer reviewed</span></div></div>
+    <section class="ps ans-wrap"><p class="ans rv in" style="--d: 0s;">WebsiteSoft builds AI assistants and chatbots that answer customer and staff questions only from approved company content, show their sources and hand complex questions to people.</p></section><section class="ps"><span class="kicker rv in" style="--d: 0s;"><i></i>What we offer</span><h2 class="rv" style="--d: 0.08s;">Assistants for customers and for the team.</h2><div class="xtabs" data-xtabs=""><div class="xt-l" role="tablist" aria-label="AI Assistants &amp; Chatbots"><button type="button" role="tab" id="t-website-assistants" aria-controls="s-website-assistants" aria-selected="true" tabindex="0" class="on"><span class="xi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg></span>Website Assistants</button><button type="button" role="tab" id="t-staff-help-desk" aria-controls="s-staff-help-desk" aria-selected="false" tabindex="-1"><span class="xi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path></svg></span>Staff Help Desk</button><button type="button" role="tab" id="t-answers-from-documents" aria-controls="s-answers-from-documents" aria-selected="false" tabindex="-1"><span class="xi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.5.8 2.6 2.5 3 5.2"></path></svg></span>Answers From Company Documents</button></div><div class="xt-r"><div class="xt-p" role="tabpanel" id="s-website-assistants" aria-labelledby="t-website-assistants"><div class="vis vis-chat" aria-hidden="true"><div class="v-chat"><div class="v-msg u" style="--d:0.2s">What are your opening hours?</div><div class="v-msg b" style="--d:1s">Monday to Friday, 9am to 5pm.<span>Source: Contact page</span></div></div></div><h3>Website Assistants</h3><p>A chat assistant on the website that answers common questions and passes complex ones to the team.</p></div><div class="xt-p" role="tabpanel" id="s-staff-help-desk" aria-labelledby="t-staff-help-desk" hidden=""><div class="vis vis-chat" aria-hidden="true"><div class="v-chat"><div class="v-msg u" style="--d:0.2s">How do I book annual leave?</div><div class="v-msg b" style="--d:1s">Use the HR portal and choose Request leave. Your manager then approves it.<span>Source: Staff handbook</span></div></div></div><h3>Staff Help Desk</h3><p>An internal assistant that finds policies, procedures and answers in seconds.</p></div><div class="xt-p" role="tabpanel" id="s-answers-from-documents" aria-labelledby="t-answers-from-documents" hidden=""><div class="vis vis-search" aria-hidden="true"><div class="v-search"><div class="v-sbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg><span class="v-type" style="--n:30ch">warranty on replacement parts</span></div><div class="v-ans" style="--d:1.6s"><b>Answer</b><p>Replacement parts carry a 12-month warranty from fitting.</p><span>From: Warranty terms, page 3</span></div><div class="v-res" style="--d:2s"><em></em><em></em></div></div></div><h3>Answers From Company Documents</h3><p>Answers drawn only from approved documents and content, with sources shown.</p></div></div></div></section>
+    <section class="ps"><span class="kicker rv" style="--d: 0s;"><i></i>Sound familiar?</span><h2 class="rv" style="--d: 0.08s;">Common problems, and how we solve them.</h2><div class="xprob"><div><p class="xp-c">The same questions answered again and again</p><i aria-hidden="true">→</i><p class="xp-h">Assistants trained on approved content only</p></div><div><p class="xp-c">Customers wait for answers outside office hours</p><i aria-hidden="true">→</i><p class="xp-h">Clear hand-over to people for complex questions</p></div><div><p class="xp-c">Staff struggle to find internal information</p><i aria-hidden="true">→</i><p class="xp-h">Secure, access-controlled data</p></div></div></section>
+    <section class="ps choose rv" style="--d: 0.4s;"><div class="ch-l"><span class="kicker"><i></i>Ready to start?</span><h2>Talk it through with an engineer.</h2><p class="lede">Send a short note about AI Assistants &amp; Chatbots and an engineer replies. No obligation.</p></div><div class="ch-r"><small>Free consultation</small><b>AI Assistants &amp; Chatbots</b><span>With an engineer, not a salesperson</span><button type="button" class="btn pri" data-book="AI Assistants &amp; Chatbots">Talk to an engineer →</button></div></section><section class="ps nxt"><span class="kicker rv" style="--d: 0s;"><i></i>Related services</span><h2 class="rv" style="--d: 0.08s;">More in AI &amp; Business Automation.</h2><div class="nx-g"><a href="/smart-search/" data-h="#/smart-search">AI-Powered Site Search<i aria-hidden="true">→</i></a><a href="/business-automation/" data-h="#/business-automation">Business Process Automation<i aria-hidden="true">→</i></a><a href="/ai-advice/" data-h="#/ai-advice">AI Advice &amp; Readiness<i aria-hidden="true">→</i></a><a href="/ai/" data-h="#/ai">AI &amp; Business Automation overview<i aria-hidden="true">→</i></a></div></section></div></div></main>
+<!-- LOCAL PREVIEW ONLY: switch between the light and the original dark inner pages, to choose one. Remove before going live. -->
+
+<footer><div class="wrap"><div class="fg">
+<div><a class="flogo" href="#/"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><polyline points="42 41 62 80 87 24" stroke="url(#lb)"/><polyline points="13 24 34 80 53 36" stroke="url(#lf)"/></g></svg><span class="wm">Website<span class="s">Soft</span></span></a><p>UK web and software development company since 2007. Websites, CMS platforms, custom software and AI.</p></div>
+<div><h2 class="fh">Services</h2><a href="#/websites">Websites &amp; Digital Experience</a><a href="#/software-development">Software &amp; App Development</a><a href="#/cms">Content Management (CMS)</a><a href="#/digital-marketing">SEO & Digital Marketing</a><a href="#/ai">AI &amp; Business Automation</a><a href="#/integrations">Systems Integration</a><a href="#/cloud-support">Cloud, Security &amp; Support</a></div>
+<div><h2 class="fh">Platforms</h2><a href="#/services/umbraco">Umbraco</a><a href="#/services/sitecore">Sitecore</a><a href="#/services/optimizely">Optimizely</a><a href="#/technologies">All technologies</a></div>
+<div><h2 class="fh">Company</h2><a href="#/work">Our work</a><a href="#/for">Who we help</a><a href="#/how-we-work">Our approach</a><a href="#/about">About</a><a href="#/hire-developers">Hire developers</a><a href="#/contact">Contact</a></div>
+<div><h2 class="fh">Contact</h2><a class="fmail" href="mailto:enquiries@websitesoft.co.uk">enquiries@websitesoft.co.uk</a><a href="https://wa.me/447552247128?text=I%27d%20like%20a%20free%20consultation%2C%20what%20are%20my%20options%3F" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/company/websitesoft" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</div><div class="fbar"><span>© <span id="cyear">2026</span> WebsiteSoft. All rights reserved.</span><nav aria-label="Legal"><a href="#/privacy">Privacy Statement</a><a href="#/terms">Terms of Use</a></nav></div><p class="fco">WebsiteSoft is a trading name of Website Software Ltd., registered in England and Wales, company number 06209251. Registered office: 20 Winchcombe Road, Frampton Cotterell, Bristol, South Gloucestershire, BS36 2AG. VAT number GB 379 2422 73.</p></div></footer>
+
+<nav class="cbar" aria-label="Chapters">
+  <span class="lbl" id="cLbl"><b>00</b>WebsiteSoft</span>
+  <canvas id="cWave" width="360" height="60" aria-hidden="true"></canvas>
+  <button type="button" id="cPrev" aria-label="Previous chapter">↑</button>
+  <button type="button" id="cNext" aria-label="Next chapter">↓</button>
+</nav>
+<script src="assets/js/main.js?v=2487849119" data-three-v="7a7802bf4f"></script>
+</body>
+</html>
