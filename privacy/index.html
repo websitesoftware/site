@@ -15,7 +15,7 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#050c26">
 <meta name="ws-calendly" content="">
-<meta name="ws-booking" content="off"><!-- on = Contact offers the meeting picker; off = enquiry form only (issue 30) -->
+<meta name="ws-booking" content="staging"><!-- environments that show the meeting picker, space separated (live preprod staging local); others get the enquiry form only (issue 30). Keep local out: the build prerenders on localhost -->
 <meta name="ws-api-base" content=""><!-- backend origin; empty = same origin (/api). Set http://localhost:8787 for wrangler dev -->
 <meta name="ws-turnstile-sitekey" content="0x4AAAAAAFfdYKMPG6fGTe88"><!-- Cloudflare Turnstile site key (docs/runbooks/CLOUDFLARE.md step 5); empty = no bot check -->
 <meta name="ws-cf-analytics-token" content=""><!-- Cloudflare Web Analytics token (runbook step 7); empty = no analytics -->
@@ -187,6 +187,6 @@
   <button type="button" id="cPrev" aria-label="Previous chapter">↑</button>
   <button type="button" id="cNext" aria-label="Next chapter">↓</button>
 </nav>
-<script src="assets/js/main.js?v=2487849119" data-three-v="7a7802bf4f"></script>
+<script src="assets/js/main.js?v=fc1a90dca3" data-three-v="7a7802bf4f"></script>
 </body>
 </html>
