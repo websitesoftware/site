@@ -4,7 +4,10 @@ document.body.classList.add('lt');
   const $ = (s) => document.querySelector(s);
   // meeting picker switch: off until a real booking system is behind it (issue 30). Off = every "book" button opens the enquiry form
   const BKENV = ((h) => /^(www\.)?websitesoft\.co\.uk$/.test(h) ? 'live' : h === 'preprod.websitesoft.co.uk' ? 'preprod' : h === 'staging.websitesoft.co.uk' ? 'staging' : 'local')(location.hostname);
-  const BOOKING = (($('meta[name="ws-booking"]') || {}).content || '').split(/\s+/).includes(BKENV), BK = BOOKING ? 'Book a meeting' : 'Talk to an engineer', BKC = BOOKING ? 'Book a call' : 'Get in touch';
+  // Booking (issue 30): ws-ms-bookings lists the environments that show the Microsoft Bookings page; ws-booking lists those
+  // that offer our own picker. Either one turns on "Book a call".
+  const envIn = (name) => (($(`meta[name="${name}"]`) || {}).content || '').split(/\s+/).includes(BKENV);
+  const OWN_PICKER = envIn('ws-booking'), BOOKING = OWN_PICKER || envIn('ws-ms-bookings'), BK = BOOKING ? 'Book a meeting' : 'Talk to an engineer', BKC = BOOKING ? 'Book a call' : 'Get in touch';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -382,7 +385,9 @@ document.body.classList.add('lt');
       if (mode === 'msg') msgForm(host, topic); else if (mode === 'call') mount(host, topic); else intro(host, topic);
       if (!root.dataset.wired) { root.dataset.wired = '1'; root.addEventListener('click', (e) => { const go = e.target.closest('[data-go]'); if (go) { e.stopPropagation(); start(root, root.dataset.bktopic, go.dataset.go); } }); } };
     const mount = (root, topic = '', opts = {}) => {
-      if (MSB && !opts.picker) { root.innerHTML = `<div class="bk-ms"><iframe class="bk-cal" title="Book a meeting with WebsiteSoft" src="${MSB}" loading="lazy"></iframe><p class="bk-ms-n"><a href="${MSB}" target="_blank" rel="noopener">Open the booking page in a new tab</a><button type="button" class="bk-ms-p">Try our own picker instead</button></p></div>`; root.querySelector('.bk-ms-p').addEventListener('click', () => { track('booking_ms_switch', { to: 'picker' }); mount(root, topic, Object.assign({}, opts, { picker: true })); }); track('booking_ms_shown', { topic }); return; }
+      // Microsoft Bookings loads only after the visitor asks for it (a Book button, or "Show available times"): the frame is Microsoft's page, with its own cookies.
+      if (MSB && !opts.picker && !opts.load) { root.innerHTML = `<div class="bk-ms bk-ms-gate"><p>Available times come from our Microsoft Bookings page. Microsoft shows it, under its own privacy terms.</p><p class="bk-ms-n"><button type="button" class="btn pri bk-ms-go">Show available times</button><a href="${MSB}" target="_blank" rel="noopener">Open the booking page in a new tab</a></p></div>`; root.querySelector('.bk-ms-go').addEventListener('click', () => mount(root, topic, Object.assign({}, opts, { load: true }))); return; }
+      if (MSB && !opts.picker) { root.innerHTML = `<div class="bk-ms"><iframe class="bk-cal" title="Book a meeting with WebsiteSoft" src="${MSB}"></iframe><p class="bk-ms-n"><a href="${MSB}" target="_blank" rel="noopener">Open the booking page in a new tab</a>${OWN_PICKER ? '<button type="button" class="bk-ms-p">Try our own picker instead</button>' : ''}</p></div>`; const sw = root.querySelector('.bk-ms-p'); if (sw) sw.addEventListener('click', () => { track('booking_ms_switch', { to: 'picker' }); mount(root, topic, Object.assign({}, opts, { picker: true })); }); track('booking_ms_shown', { topic }); return; }
       if (CAL) { root.innerHTML = `<iframe class="bk-cal" title="Book a meeting" src="${CAL}${CAL.includes('?') ? '&' : '?'}hide_gdpr_banner=1${topic ? '&a1=' + encodeURIComponent(topic) : ''}" loading="lazy"></iframe>`; return; }
       const st = { m: new Date(day0().getFullYear(), day0().getMonth(), 1), d: null, t: '', z: Z0, step: topic ? 'pick' : 'topic' };
       liveReady().then((ok) => { if (ok && root.isConnected && st.step === 'pick') paint(); }); // real free times replace the default grid when they arrive
@@ -1676,7 +1681,7 @@ P.about = () => ({ t: 'About', d: 'Since 2007 WebsiteSoft has built and looked a
   function openContactAt(smooth) { const a = bookAsk; if (!a || curRoute() !== 'contact') return; bookAsk = null;
     setTimeout(() => { const cc = pagesEl.querySelector('.ct-choose') || pagesEl.querySelector('.ct-panel'); if (!cc) return; const t = cc.querySelector(`[data-ct="${a.mode}"]`); if (t) t.click();
       if (a.mode === 'msg' && a.topic) { const sj = pagesEl.querySelector('#cSubj'); if (sj && !sj.value) sj.value = 'Enquiry: ' + a.topic; }
-      if (a.mode === 'book' && a.topic) { const w = pagesEl.querySelector('[data-bookw]'); if (w) { const n = document.createElement('div'); n.dataset.bookw = a.topic; w.replaceWith(n); BOOK.mount(n, a.topic); } }
+      if (a.mode === 'book') { const w = pagesEl.querySelector('[data-bookw]'); if (w) { const n = document.createElement('div'); n.dataset.bookw = a.topic || w.dataset.bookw || ''; w.replaceWith(n); BOOK.mount(n, n.dataset.bookw, { load: true }); } } // the visitor pressed Book: load the booking page at once
       const target = cc;
       scrollTo({ top: target.getBoundingClientRect().top + scrollY - 110, behavior: smooth ? 'smooth' : 'instant' });
       const h = pagesEl.querySelector(a.mode === 'msg' ? '.ct-form' : '#bkw-t'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }, 30); }
