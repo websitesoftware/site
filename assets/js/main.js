@@ -336,6 +336,7 @@ document.body.classList.add('lt');
   // Calendly page, that calendar is embedded instead and shows real availability.
   const BOOK = (() => {
     const CAL = (document.querySelector('meta[name="ws-calendly"]') || {}).content || '';
+    const MSB = (() => { const m = document.querySelector('meta[name="ws-ms-bookings"]'); return m && (m.content || '').split(/\s+/).includes(BKENV) ? m.dataset.url || '' : ''; })();
     // meeting start times in UK time (GMT or BST, whichever applies on the day): first at 9 am, last at 4:30 pm
     const SLOTS = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
     const AHEAD = 60, LEAD = 2; // book up to 60 days ahead, at least 2 hours' notice
@@ -358,7 +359,17 @@ document.body.classList.add('lt');
     const zoneOf = (z) => ({ uk: UKZ, in: INZ, local: HERE })[z] || UKZ;
     const when2 = (t) => `${hmz(t, UKZ)} (${hmz(t, INZ)})`;
     const open = (d) => { const w = d.getDay(), diff = Math.round((d - day0()) / 864e5); return w > 0 && w < 6 && diff >= 0 && diff <= AHEAD && slots(d).length > 0; };
-    const slots = (d) => SLOTS.filter((s) => slotAt(d, s) - Date.now() > LEAD * 36e5);
+    // Real availability (issue 30): when /api/health reports booking, only free times in the booking calendar are offered
+    // and a booking is made at once (workers/enquiry/src/booking.js). Otherwise the picker sends a request by email.
+    let LIVE = null, liveP = null; // LIVE: Map of UK day 'YYYY-MM-DD' to a Set of free UK start times 'HH:MM'
+    const ukHM = (t) => t.toLocaleTimeString('en-GB', { timeZone: UKZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    // Called from mount, never at load: apiReady and API are declared further down the script.
+    const liveReady = () => liveP || (liveP = apiReady.then(async (api) => { if (!api || !api.booking) return false;
+      try { const from = [new Date(), new Date(Date.now() + 31 * 864e5)].map((t) => dayIn(t, UKZ));
+        const got = await Promise.all(from.map((d) => fetch(`${API}/booking/slots?from=${d}&days=31`).then((r) => (r.ok ? r.json() : Promise.reject(new Error('slots ' + r.status))))));
+        const m = new Map(); got.forEach((g) => (g.slots || []).forEach((x) => { const at = new Date(x), k = dayIn(at, UKZ); if (!m.has(k)) m.set(k, new Set()); m.get(k).add(ukHM(at)); }));
+        LIVE = m; return true; } catch (e) { track('booking_slots_failed'); return false; } }));
+    const slots = (d) => SLOTS.filter((s) => slotAt(d, s) - Date.now() > LEAD * 36e5 && (!LIVE || (LIVE.get(ymd(d)) || new Set()).has(s)));
     const longD = (d) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
     const infoCard = (topic) => `<aside class="bkw-i"><span class="bkw-o">WebsiteSoft</span><h3>Free consultation</h3><ul><li>${ICON.clock}30 minutes</li><li>${ICON.video}Video call or written reply</li></ul>${topic ? `<p class="bkw-top">About <b>${topic}</b></p>` : ''}<p class="bkw-free">Talk to our experts about your project.</p></aside>`;
@@ -371,8 +382,10 @@ document.body.classList.add('lt');
       if (mode === 'msg') msgForm(host, topic); else if (mode === 'call') mount(host, topic); else intro(host, topic);
       if (!root.dataset.wired) { root.dataset.wired = '1'; root.addEventListener('click', (e) => { const go = e.target.closest('[data-go]'); if (go) { e.stopPropagation(); start(root, root.dataset.bktopic, go.dataset.go); } }); } };
     const mount = (root, topic = '', opts = {}) => {
+      if (MSB && !opts.picker) { root.innerHTML = `<div class="bk-ms"><iframe class="bk-cal" title="Book a meeting with WebsiteSoft" src="${MSB}" loading="lazy"></iframe><p class="bk-ms-n"><a href="${MSB}" target="_blank" rel="noopener">Open the booking page in a new tab</a><button type="button" class="bk-ms-p">Try our own picker instead</button></p></div>`; root.querySelector('.bk-ms-p').addEventListener('click', () => { track('booking_ms_switch', { to: 'picker' }); mount(root, topic, Object.assign({}, opts, { picker: true })); }); track('booking_ms_shown', { topic }); return; }
       if (CAL) { root.innerHTML = `<iframe class="bk-cal" title="Book a meeting" src="${CAL}${CAL.includes('?') ? '&' : '?'}hide_gdpr_banner=1${topic ? '&a1=' + encodeURIComponent(topic) : ''}" loading="lazy"></iframe>`; return; }
       const st = { m: new Date(day0().getFullYear(), day0().getMonth(), 1), d: null, t: '', z: Z0, step: topic ? 'pick' : 'topic' };
+      liveReady().then((ok) => { if (ok && root.isConnected && st.step === 'pick') paint(); }); // real free times replace the default grid when they arrive
       const info = () => `<aside class="bkw-i"><span class="bkw-o">WebsiteSoft</span><h3>Free consultation</h3><ul><li>${ICON.clock}30 minutes</li><li>${ICON.video}Video call</li></ul>${topic ? `<p class="bkw-top">About <b>${topic}</b> <button type="button" class="bkw-chg">Change</button></p>` : ''}<p class="bkw-free">Talk to our experts about your project.</p></aside>`;
       const cal = () => { const y = st.m.getFullYear(), mo = st.m.getMonth(), first = (new Date(y, mo, 1).getDay() + 6) % 7, n = new Date(y, mo + 1, 0).getDate();
         const min = new Date(day0().getFullYear(), day0().getMonth(), 1), max = new Date(+day0() + AHEAD * 864e5);
@@ -383,7 +396,9 @@ document.body.classList.add('lt');
         const zn = zoneOf(st.z);
         return `<div class="bkt"><p class="bkt-d">${st.d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p><label class="bkt-zs">Time zone<select data-z>${ZOPTS.map(([v, t]) => `<option value="${v}"${v === st.z ? ' selected' : ''}>${t}</option>`).join('')}</select></label><div class="bkt-l">${slots(st.d).map((s) => `<div class="bkt-s${s === st.t ? ' on' : ''}"><button type="button" data-t="${s}">${hmz(slotAt(st.d, s), zn)}</button>${s === st.t ? '<button type="button" class="bkt-n">Next</button>' : ''}</div>`).join('')}</div></div>`; };
       const form = () => `<button type="button" class="bkw-back">← Back</button><h3 class="bkw-h">Enter your details</h3><p class="bkw-sel">${longD(st.d)}, ${hmz(slotAt(st.d, st.t), zoneOf(st.z))}</p><form class="form bkf">${honey}<div class="f2"><label>Your name<input name="n" autocomplete="name" maxlength="100" required></label><label>Email<input name="e" type="email" autocomplete="email" maxlength="160" required></label></div><div class="bkg"><div class="bkg-l"></div><button type="button" class="bkg-add">+ Add guests</button><small class="bkg-n">We include your guests when we confirm (up to ${MAXG}).</small></div><label><span>Company <small>(optional)</small></span><input name="c" autocomplete="organization" maxlength="120"></label><label>What would you like to discuss?<textarea name="m" rows="3" required placeholder="A line or two about the project is enough.">${topic ? 'About: ' + topic + '\n' : ''}</textarea></label><div class="ts"></div><div class="ct-send"><button class="btn pri big" type="submit">Request meeting <span aria-hidden="true">→</span></button></div><p class="fnote">We use your details only to arrange the meeting. See our <a href="#/privacy">Privacy Statement</a>.</p><p class="fstat" hidden aria-live="polite"></p></form>`;
-      const MAXG = 10;
+      // Email subject: who and what come first so the inbox list tells bookings apart (and tests from real ones) without opening them.
+      const bkSubject = (n, c, t, when) => { const cut = (v, k) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, k); const who = cut(n, 60) + (cut(c, 60) ? ` (${cut(c, 60)})` : ''); return `Meeting request: ${who}, ${cut(t, 60) || 'General'}, ${when}`; };
+      const MAXG = 5; // the booking API's limit (BOOKING_MAX_GUESTS): each guest gets an invitation from our calendar
       const guestRow = (i) => `<div class="bkg-r"><input name="g" type="email" maxlength="160" placeholder="guest@company.com" aria-label="Guest ${i} email" autocomplete="off"><button type="button" class="bkg-x" aria-label="Remove guest ${i}">×</button></div>`;
       const renumber = (l) => l.querySelectorAll('.bkg-r').forEach((r, i) => { r.querySelector('input').setAttribute('aria-label', `Guest ${i + 1} email`); r.querySelector('.bkg-x').setAttribute('aria-label', `Remove guest ${i + 1}`); });
       const TOPICS = ['A new or better website', 'An online store', 'Business software or an app', 'Getting more customers online', 'AI and business automation', 'Connecting business systems', 'Cloud hosting, security or support', 'Something else'];
@@ -394,13 +409,13 @@ document.body.classList.add('lt');
           f.addEventListener('submit', async (e) => { e.preventDefault(); const d = new FormData(f), when = slotAt(st.d, st.t), me = String(d.get('e')).trim().toLowerCase();
             const guests = [...new Set(d.getAll('g').map((g) => String(g).trim().toLowerCase()).filter((g) => g && g !== me))];
             const label = `${when2(when)}, ${longD(st.d)}`;
-            await sendEnquiry(f, { Name: d.get('n'), Email: d.get('e'), Guests: guests.join(', ') || '-', Company: d.get('c') || '-', 'Requested meeting': label, 'Visitor time zone': HERE, Topic: topic || '-', Message: d.get('m'), Page: 'Booking: ' + (location.hash || '#/'), _replyto: d.get('e'), _cc: [me].concat(guests).join(',') }, `Meeting request: ${label}`);
+            await sendEnquiry(f, { Name: d.get('n'), Email: d.get('e'), Guests: guests.join(', ') || '-', Company: d.get('c') || '-', 'Requested meeting': label, 'Visitor time zone': HERE, Topic: topic || '-', Message: d.get('m'), Page: 'Booking: ' + (location.hash || '#/'), _replyto: d.get('e') }, bkSubject(d.get('n'), d.get('c'), topic, label), LIVE ? { endpoint: '/booking', extra: { start: when.toISOString(), Guests: guests }, onRefused: (j) => { if (j.taken) { liveP = null; liveReady(); } } } : null);
             f.dataset.guests = guests.length;
             const done = root.querySelector('.fdone'); if (done && !done.querySelector('.bkw-ok')) { const ng = +f.dataset.guests || 0, zn = zoneOf(st.z), pv = done.querySelector('.pv'), dl = done.querySelector('dl'); if (dl) dl.remove(); track('booking_requested', { topic, guests: ng, journey: journeyTag() });
               const t2 = new Date(+when + 30 * 6e4), hm = (t) => t.toLocaleTimeString('en-US', { timeZone: zn, hour: 'numeric', minute: '2-digit' });
-              const tzName = zn === UKZ ? `UK time (${abbr(when, UKZ)})` : zn === INZ ? 'India Standard Time' : (new Intl.DateTimeFormat('en-GB', { timeZone: zn, timeZoneName: 'long' }).formatToParts(when).find((x) => x.type === 'timeZoneName') || {}).value || zn; done.querySelector('h3').textContent = pv ? 'Your meeting details' : 'Your meeting request has been sent.'; if (!pv) done.querySelector('h3').insertAdjacentHTML('afterend', '<p class="bkw-sub">We will confirm the time by email and send the invitation with a video link.</p>');
+              const tzName = zn === UKZ ? `UK time (${abbr(when, UKZ)})` : zn === INZ ? 'India Standard Time' : (new Intl.DateTimeFormat('en-GB', { timeZone: zn, timeZoneName: 'long' }).formatToParts(when).find((x) => x.type === 'timeZoneName') || {}).value || zn; done.querySelector('h3').textContent = pv ? 'Your meeting details' : (LIVE ? 'Your meeting is booked.' : 'Your meeting request has been sent.'); if (!pv) done.querySelector('h3').insertAdjacentHTML('afterend', LIVE ? '<p class="bkw-sub">The invitation with the Microsoft Teams link is on its way by email.</p>' : '<p class="bkw-sub">We will confirm the time by email and send the invitation with a video link.</p>');
               done.querySelector('.again').textContent = 'Book another meeting';
-              (pv || done.querySelector('.again')).insertAdjacentHTML('beforebegin', `<div class="bkw-ok"><p>${ICON.clock}<b>${hm(when)} to ${hm(t2)}</b></p><p>${ICON.cal}<b>${longD(st.d)}</b></p><p>${ICON.globe}<b>${tzName}</b></p><p>${ICON.mail}<span><small>${pv ? 'Invitation goes to' : 'Invitation will go to'}</small><b class="bkw-who"></b></span></p></div>`);
+              (pv || done.querySelector('.again')).insertAdjacentHTML('beforebegin', `<div class="bkw-ok"><p>${ICON.clock}<b>${hm(when)} to ${hm(t2)}</b></p><p>${ICON.cal}<b>${longD(st.d)}</b></p><p>${ICON.globe}<b>${tzName}</b></p><p>${ICON.mail}<span><small>${pv ? 'Invitation goes to' : LIVE ? 'Invitation sent to' : 'Invitation will go to'}</small><b class="bkw-who"></b></span></p></div>`);
               done.querySelector('.bkw-who').textContent = [me].concat(guests).join(', '); root.querySelectorAll('.bkw-back,.bkw-h,.bkw-sel').forEach((x) => x.remove()); } }); }
         else { const list = root.querySelector('.bkt-l'), row = list && list.querySelector('.bkt-s.on'); if (list) { list.scrollTop = keep; if (row && (row.offsetTop < list.scrollTop || row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight)) list.scrollTop = row.offsetTop - 8; } if (focus) { const el = root.querySelector(focus); if (el) el.focus({ preventScroll: true }); } }
       };
@@ -462,7 +477,8 @@ document.body.classList.add('lt');
   const API = CFG('ws-api-base').replace(/\/$/, '') + '/api';
   // the real key only works on the real website; test copies skip the check (Cloudflare's test key shows a warning banner)
   // Real key on the live site. On this PC, Cloudflare's public test key that always asks for a click (it shows Cloudflare's own "For testing only" label), so the whole flow can be tried before deploying.
-  const TS_KEY = /(^|\.)websitesoft\.co\.uk$/.test(location.hostname) ? CFG('ws-turnstile-sitekey') : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '3x00000000000000000000FF' : '';
+  // Staging uses Cloudflare's published test site key, which always passes, so automated tests can submit there. Its Worker has the matching test secret. Preprod and live use the real key.
+  const TS_KEY = location.hostname === 'staging.websitesoft.co.uk' ? '1x00000000000000000000AA' : /(^|\.)websitesoft\.co\.uk$/.test(location.hostname) ? CFG('ws-turnstile-sitekey') : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '3x00000000000000000000FF' : '';
   // One probe per page load. A truthy result means the Cloudflare Worker (workers/enquiry) is live: forms post to
   // /api/enquiry and events are recorded. Anything else means "static site": forms go straight to FormSubmit.
   const withTimeout = (ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
@@ -606,14 +622,22 @@ document.body.classList.add('lt');
       outlook: `https://outlook.office.com/mail/deeplink/compose?${q({ to: ENQ_TO, subject, body })}`,
     };
   };
-  async function sendEnquiry(form, fields, subject) {
+  // Common free-mail domains (UK first). A match is shown to the team as "personal" in the subject and the email.
+  const FREE_MAIL = /^(gmail\.com|googlemail\.com|(hotmail|outlook|live|msn|yahoo|ymail|aol)\.(com|co\.uk|fr|de|in|es|it)|icloud\.com|me\.com|mac\.com|proton\.me|protonmail\.(com|ch)|gmx\.(com|co\.uk|de|net)|mail\.com|zoho\.com|yandex\.(com|ru)|btinternet\.com|btopenworld\.com|sky\.com|virginmedia\.com|blueyonder\.co\.uk|ntlworld\.com|talktalk\.net|tiscali\.co\.uk|plus\.net|rediffmail\.com)$/;
+  // opt (bookings through the API): { endpoint: '/booking', extra: fields only the API needs, onRefused(answer) }
+  async function sendEnquiry(form, fields, subject, opt) {
     const btn = form.querySelector('button[type=submit]'), st = form.querySelector('.fstat');
     const show = (cls, html) => { st.className = 'fstat ' + cls; st.innerHTML = html; st.hidden = false; st.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
     if (form.querySelector('[name=_honey]').value) return;
+    // A personal (free-mail) address is accepted and marked, never blocked: sole traders and small firms often use one (decision 1, Anthony, 13 Dec 2026).
+    const shownSubject = subject; // the visitor's thank-you shows their own subject, without our marker
+    const mailDom = String(fields.Email || '').trim().toLowerCase().split('@')[1] || '';
+    if (FREE_MAIL.test(mailDom)) { fields['Email type'] = `personal (${mailDom})`; subject = '[personal email] ' + subject; }
     form.dataset.tries = (+form.dataset.tries || 0) + 1;
     // The visible security check comes up on the first press of Submit; the enquiry is sent only once it has passed.
     if (!(await visibleCheck(form))) { show('err', 'Please complete the quick security check above, then press the button again.'); track('enquiry_check_shown'); return; }
-    Object.assign(fields, utmFields(), fields._cc ? {} : journeyFields());
+    // No copies go to visitor-typed addresses (booking review, 11 December 2026): the team replies and invites the guests.
+    Object.assign(fields, utmFields(), fields['Requested meeting'] ? {} : journeyFields());
     const body = Object.entries(fields).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
     const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const first = esc(String(fields.Name || '').trim().split(' ')[0]);
@@ -633,7 +657,7 @@ document.body.classList.add('lt');
         p.remove(); form.hidden = false; const x = form.querySelector('input:not([type=hidden]):not([name=_honey]),textarea'); if (x) x.focus();
       });
     };
-    const summary = () => `<dl><dt>Subject</dt><dd>${esc(subject)}</dd><dt>Name</dt><dd>${esc(fields.Name)}</dd><dt>Reply to</dt><dd>${esc(fields.Email)}</dd></dl>`;
+    const summary = () => `<dl><dt>Subject</dt><dd>${esc(shownSubject)}</dd><dt>Name</dt><dd>${esc(fields.Name)}</dd><dt>Reply to</dt><dd>${esc(fields.Email)}</dd></dl>`;
     const tick = '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ck" d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
     if (IS_PREVIEW) { panel(true, `${tick}<h3>Thank you${first ? ', ' + first : ''}.</h3>${summary()}<p class="pv">Preview only: this link cannot send email, so nothing was sent.</p>`); return; }
     btn.disabled = true; btn.dataset.t = btn.dataset.t || btn.innerHTML; btn.innerHTML = 'Sending…';
@@ -652,10 +676,12 @@ document.body.classList.add('lt');
         if (TS_KEY && window.turnstile && !tok) { btn.innerHTML = 'Checking…'; tok = await tsWait(form, 12000); }
         if (TS_KEY && window.turnstile && !tok) { reset(); const box = form.querySelector('.ts'); if (box) box.scrollIntoView({ block: 'center', behavior: 'smooth' }); show('err', '<b>Please complete the security check</b> shown above the button, then press it again.'); return; }
         const meta = { _subject: subject, _t: Date.now() - (+form.dataset.t0 || Date.now()), _honey: form.querySelector('[name=_honey]').value, _turnstile: tok };
-        const r = await fetch(API + '/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign(meta, fields)) });
+        const r = await fetch(API + ((opt && opt.endpoint) || '/enquiry'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign(meta, fields, opt && opt.extra)) });
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.ok) { done(); return; }
         if (j.challenge || r.status === 429) { reset(); tsReset(form); show('err', `<b>${j.error}</b>`); track('enquiry_blocked', { status: r.status }); return; }
+        // A booking the calendar refuses (time just taken, not offered, too many guests): say why and keep the details.
+        if (opt && opt.endpoint && (r.status === 409 || r.status === 400)) { reset(); tsReset(form); show('err', `<b>${esc(j.error || 'Please check the details and try again.')}</b>`); track('booking_refused', { status: r.status, taken: !!j.taken }); if (opt.onRefused) opt.onRefused(j); return; }
         throw new Error(j.error || 'api failed');
       }
       const r = await fetch('https://formsubmit.co/ajax/' + ENQ_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields)) });

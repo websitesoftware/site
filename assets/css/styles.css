@@ -2046,6 +2046,10 @@ a.hubc .hubc-go{display:inline-block}
 .bk-p[data-p="msg"] p{margin:0 0 16px;color:#c6d3f0;font:400 15px/1.55 var(--f)}
 .bk-p[data-p="msg"] .btn{margin:0 8px 8px 0}
 .bk-cal{width:100%;height:620px;margin-top:12px;border:0;border-radius:14px;background:#fff}
+.bk-ms .bk-cal{height:780px}
+.bk-ms-n{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:12px 2px 0;font-size:14px}
+.bk-ms-n a{color:inherit}
+.bk-ms-p{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 body.bk-open{overflow:hidden}
 @media (max-width:560px){.bk-box{padding:22px 18px}.bk-box h2{font-size:22px}}
 /* service page sections (level-3 menu items land here) */
